@@ -49,8 +49,8 @@ function todayApplyCollectsTheThreeNumbers(logger as Logger) as Boolean {
     TodayData.apply(result, TodayData.STEP_UNREAD, 200, { "unread" => { "total" => 2 } } as Dictionary);
     var revenue = result.get("r");
     var ok = Check.near(logger, "revenue", revenue instanceof Double ? revenue : null, 1234.56d);
-    ok = Check.eq(logger, "to ship", result.get("s"), 5) && ok;
-    ok = Check.eq(logger, "unread", result.get("u"), 2) && ok;
+    ok = Check.eq(logger, "to ship", result.get("s") as Object or Null, 5) && ok;
+    ok = Check.eq(logger, "unread", result.get("u") as Object or Null, 2) && ok;
     ok = Check.yes(logger, "has numbers", TodayData.hasAny(result)) && ok;
     ok = Check.yes(logger, "no failure noted", !result.hasKey("f")) && ok;
     ok = Check.yes(logger, "keeps going", !TodayData.shouldStop(result)) && ok;
@@ -66,7 +66,7 @@ function todayApplyMissingScopeDegrades(logger as Logger) as Boolean {
     ok = Check.yes(logger, "the batch goes on", !TodayData.shouldStop(result)) && ok;
     TodayData.apply(result, TodayData.STEP_TO_SHIP, 200, { "needs_fulfillment" => 1 } as Dictionary);
     TodayData.apply(result, TodayData.STEP_UNREAD, 500, null);
-    ok = Check.eq(logger, "to ship loaded", result.get("s"), 1) && ok;
+    ok = Check.eq(logger, "to ship loaded", result.get("s") as Object or Null, 1) && ok;
     ok = Check.yes(logger, "has numbers", TodayData.hasAny(result)) && ok;
     ok = Check.eq(logger, "first failure is kept", TodayData.failure(result), Api.FORBIDDEN) && ok;
     ok = Check.yes(logger, "not unauthorized", !TodayData.isUnauthorized(result)) && ok;

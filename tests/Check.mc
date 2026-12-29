@@ -4,7 +4,7 @@ import Toybox.Test;
 
 module Check {
 
-    function eq(logger as Logger, what as String, actual, expected) as Boolean {
+    function eq(logger as Logger, what as String, actual as Object or Null, expected as Object or Null) as Boolean {
         var same = false;
         if (actual == null || expected == null) {
             same = actual == null && expected == null;

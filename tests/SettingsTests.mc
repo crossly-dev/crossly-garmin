@@ -51,9 +51,9 @@ function cacheKeepsTodayPerToken(logger as Logger) as Boolean {
     }
     var revenue = cached.get("r");
     var ok = Check.near(logger, "revenue", revenue instanceof Double ? revenue : null, 4812.35d);
-    ok = Check.eq(logger, "to ship", cached.get("s"), 7) && ok;
+    ok = Check.eq(logger, "to ship", cached.get("s") as Object or Null, 7) && ok;
     ok = Check.yes(logger, "unread was not loaded", !cached.hasKey("u")) && ok;
-    ok = Check.eq(logger, "loaded at", cached.get("t"), 1798477509) && ok;
+    ok = Check.eq(logger, "loaded at", cached.get("t") as Object or Null, 1798477509) && ok;
     ok = Check.eq(logger, "another token sees nothing", Cache.today("crossly_pat_two"), null) && ok;
     Cache.markRejected("crossly_pat_one");
     ok = Check.eq(logger, "a rejected token loses its numbers", Cache.today("crossly_pat_one"), null) && ok;
@@ -70,7 +70,7 @@ function cachePersistStoresALoadForTheCurrentToken(logger as Logger) as Boolean 
     var ok = Check.eq(logger, "a failed load stores nothing", Cache.today("crossly_pat_persist"), null);
     Cache.persist({ "s" => 3, "u" => 1 } as Dictionary);
     var cached = Cache.today("crossly_pat_persist");
-    ok = Check.eq(logger, "to ship", cached == null ? null : cached.get("s"), 3) && ok;
+    ok = Check.eq(logger, "to ship", cached == null ? null : cached.get("s") as Object or Null, 3) && ok;
     Cache.persist({ "a" => true, "f" => 1, "x" => true } as Dictionary);
     ok = Check.yes(logger, "a 401 marks the token", Cache.isRejected("crossly_pat_persist")) && ok;
     ok = Check.eq(logger, "and drops its numbers", Cache.today("crossly_pat_persist"), null) && ok;
