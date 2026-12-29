@@ -71,10 +71,19 @@ You need a Crossly account, the watch paired with the Garmin Connect app on your
 app on the same phone.
 
 1. On the web, open **Crossly → Settings → API & developers → Personal Access Tokens** and create a token.
-2. Give it these four read scopes and nothing else: `analytics:read`, `orders:read`, `inbox:read`, `listings:read`.
+2. Give it these four read scopes and nothing else:
+
+   | Scope | Used for |
+   | --- | --- |
+   | `analytics:read` | revenue |
+   | `orders:read` | the orders to ship: the count and the list |
+   | `inbox:read` | unread messages |
+   | `listings:read` | item titles (the same four scopes as the Crossly Wear OS and Apple Watch apps) |
+
 3. Copy the token. It starts with `crossly_pat_` and is shown only once.
 4. On your phone, open the **Connect IQ Store** app, go to **My Device → My Apps → Crossly → Settings**.
-   (In Garmin Connect the same screen is under your device → **Activities & Apps** → **Crossly** → **Settings**.)
+   (In Garmin Connect the same screen is under your device → **Activities & Apps** → **Crossly** → **Settings**.
+   Garmin moves these menus now and then: look for the app's settings under your device's installed apps.)
 5. Paste the token into **Crossly token** and save.
 6. Open Crossly on the watch. Today loads in a few seconds.
 

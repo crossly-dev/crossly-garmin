@@ -12,13 +12,15 @@ class TodayGlanceView extends WatchUi.GlanceView {
     }
 
     function onUpdate(dc as Dc) as Void {
-        var width = dc.getWidth();
+        // On a round watch the bezel cuts the right end of the glance, so text is fitted to a little less than its width.
+        var width = dc.getWidth() * 86 / 100;
         var height = dc.getHeight();
         var font = Graphics.FONT_TINY;
         if (dc.getFontHeight(font) * 2 > height) {
             font = Graphics.FONT_XTINY;
         }
 
+        var lineFont = font;
         var title = WatchUi.loadResource(Rez.Strings.GlanceTitle) as String;
         var line = WatchUi.loadResource(Rez.Strings.GlanceOpen) as String;
         var token = Prefs.token();
@@ -42,7 +44,11 @@ class TodayGlanceView extends WatchUi.GlanceView {
                     Fmt.count(unread instanceof Number ? unread : null, unknown)
                 ]);
                 if (dc.getTextWidthInPixels(line, font) > width) {
-                    line = Lang.format(WatchUi.loadResource(Rez.Strings.GlanceToShip) as String, [toShipText]);
+                    if (dc.getTextWidthInPixels(line, Graphics.FONT_XTINY) <= width) {
+                        lineFont = Graphics.FONT_XTINY;
+                    } else {
+                        line = Lang.format(WatchUi.loadResource(Rez.Strings.GlanceToShip) as String, [toShipText]);
+                    }
                 }
             }
         }
@@ -52,6 +58,6 @@ class TodayGlanceView extends WatchUi.GlanceView {
         dc.setColor(0x01BC89, Graphics.COLOR_TRANSPARENT);
         dc.drawText(0, top, font, title, Graphics.TEXT_JUSTIFY_LEFT);
         dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(0, top + lineHeight, font, line, Graphics.TEXT_JUSTIFY_LEFT);
+        dc.drawText(0, top + lineHeight, lineFont, line, Graphics.TEXT_JUSTIFY_LEFT);
     }
 }
