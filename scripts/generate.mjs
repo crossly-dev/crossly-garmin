@@ -108,6 +108,36 @@ function resize(image, size) {
   return { width: size, height: size, rgba: out };
 }
 
+/**
+ * The brand icon is a dark rounded square on an opaque white canvas. A watch draws launcher icons on black, so the
+ * white outside the square (found by flood fill from the four corners) is turned black. The soft edge pixels are
+ * re-blended: as much navy as they had, over black instead of over white.
+ */
+function matteToBlack(image) {
+  const { width, height, rgba } = image;
+  const light = (i) => Math.max(rgba[i * 4], rgba[i * 4 + 1], rgba[i * 4 + 2]) > 60;
+  const body = [rgba[(width >> 1) * 4 + (height >> 3) * width * 4], rgba[(width >> 1) * 4 + (height >> 3) * width * 4 + 1], rgba[(width >> 1) * 4 + (height >> 3) * width * 4 + 2]];
+  const seen = new Uint8Array(width * height);
+  const stack = [0, width - 1, (height - 1) * width, height * width - 1];
+  while (stack.length) {
+    const i = stack.pop();
+    if (seen[i] || !light(i)) continue;
+    seen[i] = 1;
+    const x = i % width;
+    if (x > 0) stack.push(i - 1);
+    if (x < width - 1) stack.push(i + 1);
+    if (i >= width) stack.push(i - width);
+    if (i < width * (height - 1)) stack.push(i + width);
+    const whiteness = (rgba[i * 4] - body[0]) / (255 - body[0]);
+    const keep = Math.max(0, Math.min(1, 1 - whiteness));
+    rgba[i * 4] = Math.round(body[0] * keep);
+    rgba[i * 4 + 1] = Math.round(body[1] * keep);
+    rgba[i * 4 + 2] = Math.round(body[2] * keep);
+    rgba[i * 4 + 3] = 255;
+  }
+  return image;
+}
+
 function chunk(type, body) {
   const head = Buffer.alloc(8);
   head.writeUInt32BE(body.length, 0);
@@ -139,7 +169,9 @@ function write(path, content) {
   writeFileSync(join(root, path), content);
 }
 
-const source = decodePng(readFileSync(join(root, 'brand/icon-512.png')));
+const original = decodePng(readFileSync(join(root, 'brand/icon-512.png')));
+// The store icon keeps the original canvas; the launcher icons get the black one.
+const source = matteToBlack({ ...original, rgba: Buffer.from(original.rgba) });
 const sizes = [...new Set(devices.map((device) => device.icon))].sort((a, b) => a - b);
 const largest = sizes[sizes.length - 1];
 const drawables = '<drawables>\n    <bitmap id="LauncherIcon" filename="launcher_icon.png" />\n</drawables>\n';
@@ -150,7 +182,7 @@ for (const size of sizes) {
 }
 write('resources/drawables/launcher_icon.png', encodePng(resize(source, largest)));
 write('resources/drawables/drawables.xml', drawables);
-write('store/icon-500.png', encodePng(resize(source, 500)));
+write('store/icon-500.png', encodePng(resize(original, 500)));
 
 function jungle(note, sourcePath, exclude) {
   return [

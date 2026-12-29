@@ -39,13 +39,32 @@ shot() {
   fi
 }
 
-key() {
-  xdotool search --name "CIQ Simulator" windowactivate --sync key "$1" 2>/dev/null || xdotool key "$1"
-  sleep 3
+# The simulator draws the device image, unscaled, under a menu bar of this height.
+MENU_BAR=${MENU_BAR:-26}
+
+# press <device> <name>...: clicks the first of the named points the device has (a hardware button by its
+# behavior or id, or "screen" for a tap in the middle of the display). See scripts/sim_points.py.
+press() {
+  local device=$1
+  shift
+  local window point x y
+  window=$(xdotool search --name "CIQ Simulator" 2>/dev/null | head -1)
+  for name in "$@"; do
+    point=$(python3 scripts/sim_points.py "$device" | awk -v n="$name" '$1 == n { print $2, $3; exit }')
+    if [[ -n "$point" ]]; then
+      read -r x y <<< "$point"
+      xdotool mousemove --window "$window" "$x" "$((y + MENU_BAR))" click 1
+      sleep 3
+      return 0
+    fi
+  done
+  echo "no point named $* on $device"
+  return 1
 }
 
-# run <device> <variant> <jungle> <keys...>: starts the simulator with that build and takes one screenshot at the
-# start and one after each key.
+# run <device> <variant> <jungle> <steps...>: starts the simulator with that build, takes a screenshot at the start
+# (the glance) and one after each step. A step is a list of point names separated by commas: the first the device
+# has is clicked.
 run() {
   local device=$1 variant=$2 jungle=$3
   shift 3
@@ -55,13 +74,14 @@ run() {
   simulator > /dev/null 2>&1 &
   local simulator_pid=$!
   sleep 8
-  timeout 90 monkeydo "$prg" "$device" > "$log" 2>&1 &
+  timeout 120 monkeydo "$prg" "$device" > "$log" 2>&1 &
   local run_pid=$!
   sleep 12
   local step=1
   shot "$OUT/$device-$variant-$step.png"
-  for name in "$@"; do
-    key "$name"
+  for names in "$@"; do
+    # shellcheck disable=SC2086
+    press "$device" ${names//,/ }
     step=$((step + 1))
     shot "$OUT/$device-$variant-$step.png"
   done
@@ -78,11 +98,16 @@ run() {
   rm -f "$prg" "$prg.debug.xml"
 }
 
+SELECT=onSelect,enter,screen
+BACK=onBack,esc,back
+DOWN=onNextPage,nextPage,down
+
 for device in $DEVICES; do
-  # Today, then Select (Orders), Select (Order detail), Down, Back, Back.
-  run "$device" demo monkey.demo.jungle Return Return Down Escape Escape
-  # No token: Not connected.
-  run "$device" live monkey.jungle
+  echo "::group::Click points on $device"; python3 scripts/sim_points.py "$device"; echo "::endgroup::"
+  # The glance, then Select (Today), Select (Orders), Select (Order detail), Down, Back, Back.
+  run "$device" demo monkey.demo.jungle "$SELECT" "$SELECT" "$SELECT" "$DOWN" "$BACK" "$BACK"
+  # No token: the glance, then Select (Not connected).
+  run "$device" live monkey.jungle "$SELECT"
 done
 
 chmod -R a+rwX bin

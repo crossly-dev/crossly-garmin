@@ -172,7 +172,7 @@ class Model {
             return;
         }
         if (Demo.enabled()) {
-            orders = Demo.orders();
+            orders = DemoOrders.all();
             ordersPartial = false;
             ordersState = State.READY;
             _ordersAt = Time.now().value();

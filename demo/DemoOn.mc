@@ -3,7 +3,7 @@
 import Toybox.Lang;
 import Toybox.Time;
 
-(:demo)
+(:demo, :glance)
 module Demo {
 
     function enabled() as Boolean {
@@ -13,6 +13,11 @@ module Demo {
     function today() as Dictionary {
         return { "r" => 4812.35d, "s" => 7, "u" => 3 } as Dictionary;
     }
+
+}
+
+(:demo)
+module DemoOrders {
 
     function order(id as String, title as String or Null, sku as String, platform as String, price as Double or Null,
             buyer as String, shipTo as String, status as String, minutesAgo as Number) as Order {
@@ -31,7 +36,7 @@ module Demo {
         return item;
     }
 
-    function orders() as Array<Order> {
+    function all() as Array<Order> {
         return [
             order("5021", "Vintage Levi's 501 jeans, 32x30", "LV-501-3230", "ebay", 64.0d, "Maya Torres", "Austin, TX", "needs_fulfillment", 42),
             order("5020", "Nike Air Max 90, size 10", "NK-AM90-10", "poshmark", 118.5d, "jordan_k", "Denver, CO", "label_purchased", 190),

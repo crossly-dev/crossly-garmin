@@ -9,7 +9,7 @@ import Toybox.WatchUi;
 
 module Ui {
 
-    const ACCENT = 0x22C58B;     // the green of the Crossly mark, light enough for a black screen
+    const ACCENT = 0x01BC89;     // the green of the Crossly mark
     const MUTED = 0xAAAAAA;
 
     function text(id as ResourceId) as String {

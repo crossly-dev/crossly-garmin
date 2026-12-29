@@ -15,10 +15,10 @@ class TodayGlanceView extends WatchUi.GlanceView {
         var title = WatchUi.loadResource(Rez.Strings.GlanceTitle) as String;
         var line = WatchUi.loadResource(Rez.Strings.GlanceOpen) as String;
         var token = Prefs.token();
-        if (token.length() == 0 || Cache.isRejected(token)) {
+        if (!Demo.enabled() && (token.length() == 0 || Cache.isRejected(token))) {
             line = WatchUi.loadResource(Rez.Strings.GlanceNotConnected) as String;
         } else {
-            var today = Cache.today(token);
+            var today = Demo.enabled() ? Demo.today() : Cache.today(token);
             if (today != null) {
                 var unknown = WatchUi.loadResource(Rez.Strings.GlanceUnknown) as String;
                 var revenue = today.get("r");
@@ -41,7 +41,7 @@ class TodayGlanceView extends WatchUi.GlanceView {
         }
         var lineHeight = dc.getFontHeight(font);
         var top = (height - 2 * lineHeight) / 2;
-        dc.setColor(0x22C58B, Graphics.COLOR_TRANSPARENT);
+        dc.setColor(0x01BC89, Graphics.COLOR_TRANSPARENT);
         dc.drawText(0, top, font, title, Graphics.TEXT_JUSTIFY_LEFT);
         dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
         dc.drawText(0, top + lineHeight, font, line, Graphics.TEXT_JUSTIFY_LEFT);

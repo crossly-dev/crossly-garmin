@@ -1,7 +1,7 @@
 // The normal build: no demo data. monkey.demo.jungle swaps this file for demo/DemoOn.mc.
 import Toybox.Lang;
 
-(:live)
+(:live, :glance)
 module Demo {
 
     function enabled() as Boolean {
@@ -11,8 +11,12 @@ module Demo {
     function today() as Dictionary {
         return {} as Dictionary;
     }
+}
 
-    function orders() as Array<Order> {
+(:live)
+module DemoOrders {
+
+    function all() as Array<Order> {
         return [] as Array<Order>;
     }
 }
