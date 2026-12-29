@@ -113,7 +113,10 @@ module TodayData {
 
     function flag(result as Dictionary, key as String) as Boolean {
         var value = result.get(key);
-        return value instanceof Boolean && value;
+        if (value instanceof Boolean) {
+            return value;
+        }
+        return false;
     }
 
     function shouldStop(result as Dictionary) as Boolean {

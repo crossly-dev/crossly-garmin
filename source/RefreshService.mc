@@ -8,8 +8,6 @@ import Toybox.System;
 
 (:background)
 class RefreshService extends System.ServiceDelegate {
-    private var _loader as TodayLoader or Null = null;
-
     function initialize() {
         ServiceDelegate.initialize();
     }
@@ -20,13 +18,11 @@ class RefreshService extends System.ServiceDelegate {
             Background.exit(null);
             return;
         }
-        var loader = new TodayLoader(method(:onLoaded));
-        _loader = loader;
-        loader.start();
+        // The pending request holds on to the loader (through its callback) until the answers are in.
+        new TodayLoader(method(:onLoaded)).start();
     }
 
     function onLoaded(result as Dictionary) as Void {
-        _loader = null;
         try {
             Background.exit(result as Application.PersistableType);
         } catch (e) {

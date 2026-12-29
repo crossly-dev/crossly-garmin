@@ -13,7 +13,7 @@ module Cache {
 
     function read(key as String) as Object or Null {
         try {
-            return Application.Storage.getValue(key);
+            return Application.Storage.getValue(key) as Object or Null;
         } catch (e) {
             return null;
         }

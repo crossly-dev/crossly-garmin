@@ -26,7 +26,7 @@ class CrosslyApp extends Application.AppBase {
     function onStop(state as Dictionary?) as Void {
     }
 
-    (:typecheck(false))
+    (:typecheck([disableBackgroundCheck, disableGlanceCheck]))
     function getInitialView() as [Views] or [Views, InputDelegates] {
         scheduleRefresh();
         var model = new Model();
@@ -34,16 +34,18 @@ class CrosslyApp extends Application.AppBase {
         return [new MainView(model), new MainDelegate(model)];
     }
 
+    (:typecheck(disableBackgroundCheck))
     function getGlanceView() as [GlanceView] or [GlanceView, GlanceViewDelegate] or Null {
         return [new TodayGlanceView()];
     }
 
+    (:typecheck(disableGlanceCheck))
     function getServiceDelegate() as [System.ServiceDelegate] {
         return [new RefreshService()];
     }
 
     //! The background refresh finished (or finished while the app was closed, and it is starting now).
-    (:typecheck(false))
+    (:typecheck([disableBackgroundCheck, disableGlanceCheck]))
     function onBackgroundData(data as Application.PersistableType) as Void {
         if (data instanceof Dictionary) {
             Cache.persist(data);
@@ -56,7 +58,7 @@ class CrosslyApp extends Application.AppBase {
     }
 
     //! The seller saved the settings on the phone while the app is open.
-    (:typecheck(false))
+    (:typecheck([disableBackgroundCheck, disableGlanceCheck]))
     function onSettingsChanged() as Void {
         scheduleRefresh();
         var model = _model;
@@ -67,7 +69,7 @@ class CrosslyApp extends Application.AppBase {
     }
 
     //! Keeps the background refresh registered while there is a usable token, and removes it otherwise.
-    (:typecheck(false))
+    (:typecheck([disableBackgroundCheck, disableGlanceCheck]))
     function scheduleRefresh() as Void {
         try {
             var token = Prefs.token();

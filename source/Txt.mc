@@ -101,13 +101,15 @@ module Txt {
 
     //! The parts that are not null or empty, joined. Null when nothing is left.
     function joinParts(parts as Array<String or Null>, separator as String) as String or Null {
-        var out = null;
+        var out = "";
+        var count = 0;
         for (var i = 0; i < parts.size(); i++) {
             var part = parts[i];
             if (part != null && part.length() > 0) {
-                out = out == null ? part : out + separator + part;
+                out = count == 0 ? part : out + separator + part;
+                count++;
             }
         }
-        return out;
+        return count == 0 ? null : out;
     }
 }
