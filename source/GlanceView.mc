@@ -13,7 +13,7 @@ class TodayGlanceView extends WatchUi.GlanceView {
 
     function onUpdate(dc as Dc) as Void {
         // On a round watch the bezel cuts the right end of the glance, so text is fitted to a little less than its width.
-        var width = dc.getWidth() * 86 / 100;
+        var width = dc.getWidth() * 75 / 100;
         var height = dc.getHeight();
         var font = Graphics.FONT_TINY;
         if (dc.getFontHeight(font) * 2 > height) {

@@ -10,9 +10,10 @@ Five ways to test, from the fastest to the most real. The first three need no wa
 | 4. Sideload | The app on a real watch | A watch, a USB cable |
 | 5. Store beta | The real install and settings flow, privately | A Garmin developer account |
 
-> **What has been tested so far:** 1, 2 (demo and Not connected screens, by screenshot) and 3. Nothing has run on a
-> real watch, no request has been made with a real token, and the glance and the background refresh have only been
-> compiled. The list at the end says what to check by hand.
+> **What has been tested so far:** 1, 2 and 3. In CI the simulator has drawn the glance, Today, Orders, Order detail
+> (demo data) and Not connected on four watches, checked by screenshot. Nothing has run on a real watch, no request
+> has been made with a real token, and the background refresh has only been compiled. The list at the end says
+> what to check by hand.
 
 ## 1. Unit tests
 
@@ -134,8 +135,8 @@ Job **Compile, unit tests, package** (`scripts/ci.sh`):
 8. Uploads the `.prg` files, the `.iq` and the logs as artifacts, and writes a summary with the device table.
 
 Job **Run in the simulator, screenshots** (`scripts/screens.sh`): starts the demo build and the normal build
-(no token) in the simulator on four watches, sends Select, Select, Down, Back, Back, saves a screenshot after each
-step, and fails if the app crashed. The screenshots are an artifact of every run: open them to review a layout
+(no token) in the simulator on four watches, clicks from the glance into the app and through Orders and Order
+detail and back, saves a screenshot after each step, and fails if the app crashed. The screenshots are an artifact of every run: open them to review a layout
 change.
 
 ```bash
