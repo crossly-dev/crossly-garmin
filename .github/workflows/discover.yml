@@ -1,8 +1,0 @@
-name: discover
-on: workflow_dispatch
-jobs:
-  discover:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - run: docker run --rm --entrypoint /bin/bash -v "$PWD:/app" -w /app ghcr.io/matco/connectiq-tester:v2.11.0 scripts/discover.sh

@@ -1,0 +1,10 @@
+<resources>
+    <properties>
+        <!-- The seller's Personal Access Token (crossly_pat_...). Empty until pasted in the phone app. -->
+        <property id="token" type="string"></property>
+        <!-- Shown in front of money. The api reports amounts in the seller's own currency without naming it. -->
+        <property id="currencySymbol" type="string">$</property>
+        <!-- Only for testing against another environment. -->
+        <property id="apiBase" type="string">https://crossly.net/api</property>
+    </properties>
+</resources>

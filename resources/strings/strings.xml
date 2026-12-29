@@ -1,0 +1,73 @@
+<strings>
+    <string id="AppName">Crossly</string>
+
+    <!-- Glance (loaded in the small glance process, so these carry the glance scope) -->
+    <string id="GlanceTitle" scope="glance">Crossly</string>
+    <string id="GlanceNotConnected" scope="glance">Not connected</string>
+    <string id="GlanceOpen" scope="glance">Open the app to load</string>
+    <string id="GlanceCounts" scope="glance">$1$ to ship, $2$ unread</string>
+    <string id="GlanceUnknown" scope="glance">--</string>
+
+    <!-- Not connected -->
+    <string id="NotConnectedTitle">Not connected</string>
+    <string id="NotConnectedBody">On your phone, open the Connect IQ app, open the Crossly settings and paste your Crossly token.</string>
+    <string id="RejectedBody">Crossly did not accept this token. Create a new token in Crossly and paste it in the app settings on your phone.</string>
+
+    <!-- Today -->
+    <string id="TodayTitle">Today</string>
+    <string id="Updating">Updating</string>
+    <string id="NotUpdated">Not updated</string>
+    <string id="TodayRevenueLabel">Revenue, 30 days</string>
+    <string id="TodayToShipLabel">To ship</string>
+    <string id="TodayUnreadLabel">Unread</string>
+    <string id="ValueUnknown">--</string>
+
+    <!-- Orders -->
+    <string id="OrdersTitle">To ship</string>
+    <string id="OrdersEmpty">Nothing to ship right now</string>
+    <string id="OrdersPartial">Some orders are missing</string>
+    <string id="Refresh">Refresh</string>
+    <string id="OrderTitle">Order</string>
+    <string id="OrderUntitled">Order $1$</string>
+    <string id="OrderPricePending">Price pending</string>
+
+    <!-- Order detail -->
+    <string id="DetailItem">Item</string>
+    <string id="DetailPrice">Price</string>
+    <string id="DetailMarketplace">Marketplace</string>
+    <string id="DetailBuyer">Buyer</string>
+    <string id="DetailShipTo">Ship to</string>
+    <string id="DetailQuantity">Quantity</string>
+    <string id="DetailOrderNumber">Order number</string>
+    <string id="DetailStatus">Status</string>
+    <string id="DetailSold">Sold</string>
+    <string id="DetailShipBy">Ship by</string>
+
+    <!-- Order status (the three statuses the watch lists) -->
+    <string id="StatusNeedsFulfillment">Needs to ship</string>
+    <string id="StatusLabelPurchased">Label ready, needs to ship</string>
+    <string id="StatusLateShipment">Late shipment</string>
+
+    <!-- Ages -->
+    <string id="AgoNow">Just now</string>
+    <string id="AgoMinutes">$1$ min ago</string>
+    <string id="AgoHours">$1$ h ago</string>
+    <string id="AgoDays">$1$ d ago</string>
+
+    <!-- Shared -->
+    <string id="Loading">Loading</string>
+    <string id="RetryHint">Press Select or tap to try again.</string>
+    <string id="ErrorPhone">No phone connection. Open Garmin Connect on your phone and keep it nearby.</string>
+    <string id="ErrorNetwork">Can't reach Crossly. Check your phone's internet connection.</string>
+    <string id="ErrorForbidden">This token is not allowed to read that. Create a token with the four read scopes.</string>
+    <string id="ErrorTooLarge">That is too much data for this watch. Open Crossly on your phone.</string>
+    <string id="ErrorBusy">Too many requests. Wait a minute.</string>
+    <string id="ErrorInsecure">The API address in the settings must start with https.</string>
+    <string id="ErrorServer">Crossly couldn't load this right now.</string>
+
+    <!-- Settings (shown in the Connect IQ app on the phone) -->
+    <string id="SettingTokenTitle">Crossly token</string>
+    <string id="SettingTokenPrompt">crossly_pat_...</string>
+    <string id="SettingCurrencyTitle">Currency symbol</string>
+    <string id="SettingApiBaseTitle">API address (leave as it is)</string>
+</strings>

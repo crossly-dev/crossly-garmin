@@ -1,0 +1,13 @@
+<resources>
+    <settings>
+        <setting propertyKey="@Properties.token" title="@Strings.SettingTokenTitle" prompt="@Strings.SettingTokenPrompt">
+            <settingConfig type="alphaNumeric" maxLength="200" />
+        </setting>
+        <setting propertyKey="@Properties.currencySymbol" title="@Strings.SettingCurrencyTitle">
+            <settingConfig type="alphaNumeric" maxLength="4" />
+        </setting>
+        <setting propertyKey="@Properties.apiBase" title="@Strings.SettingApiBaseTitle">
+            <settingConfig type="alphaNumeric" maxLength="200" />
+        </setting>
+    </settings>
+</resources>
