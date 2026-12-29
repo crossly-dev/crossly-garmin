@@ -1,24 +1,9 @@
 #!/bin/bash
-ls /connectiq /connectiq/bin
-cat /connectiq/bin/version.txt 2>/dev/null
-monkeyc --help 2>&1 | head -80
-monkeydo 2>&1 | head -20
-which node python3 convert xdotool import xwd scrot 2>&1
-ls /root/.Garmin/ConnectIQ/Devices | wc -l
-ls /root/.Garmin/ConnectIQ/Devices/fenix7
-head -c 1500 /root/.Garmin/ConnectIQ/Devices/fenix7/compiler.json
-echo
-cd /root/.Garmin/ConnectIQ/Devices
-for d in *; do
-  f=$d/compiler.json
-  tr -d '\n ' < $f | awk -v d="$d" '{
-    wa="";gl="";bg="";wi="";
-    s=$0;
-    while (match(s,/\{[^{}]*"type":"[A-Za-z]+"[^{}]*\}/)) { e=substr(s,RSTART,RLENGTH); s=substr(s,RSTART+RLENGTH);
-      t=e; sub(/.*"type":"/,"",t); sub(/".*/,"",t); m=e; if (m ~ /"memoryLimit":/) { sub(/.*"memoryLimit":/,"",m); sub(/[^0-9].*/,"",m);} else m="?";
-      if(t=="watchApp")wa=m; if(t=="glance")gl=m; if(t=="background")bg=m; if(t=="widget")wi=m; }
-    fam=$0; sub(/.*"deviceFamily":"/,"",fam); sub(/".*/,"",fam);
-    li=$0; if (li ~ /"launcherIcon":\{/) { sub(/.*"launcherIcon":\{/,"",li); sub(/\}.*/,"",li);} else li="?";
-    v="";s=$0; while (match(s,/"connectIQVersion":"[0-9.]+"/)) { x=substr(s,RSTART+20,RLENGTH-21); if (x>v) v=x; s=substr(s,RSTART+RLENGTH);} 
-    print d"|"fam"|app="wa"|widget="wi"|glance="gl"|bg="bg"|icon="li"|ciq="v }'
-done
+cd /connectiq
+echo "### samples"; ls samples
+echo "### doc"; ls doc | head -30; ls doc/Toybox 2>/dev/null | head -80
+echo "### annotations"; grep -rhoE '^\s*\(:[a-zA-Z_, :]+\)' samples --include=*.mc | sed 's/^\s*//' | sort | uniq -c | sort -rn | head -30
+echo "### files with glance"; grep -rlE 'GlanceView|getGlanceView|ServiceDelegate|Test\.|:test' samples --include=*.mc | head -40
+echo "### manifests"; for s in samples/*/manifest.xml; do grep -hE 'iq:application' $s | head -1 | cut -c1-260; done | sort | uniq -c | sort -rn | head -12
+strip() { sed -e 's/<[^>]*>//g' -e 's/&gt;/>/g;s/&lt;/</g;s/&amp;/\&/g;s/&quot;/"/g;s/&#39;/'"'"'/g' | grep -v '^\s*$'; }
+echo "### Communications doc"; f=$(ls doc/Toybox/Communications.html 2>/dev/null); [ -n "$f" ] && strip < $f | sed -n '1,400p' | cut -c1-400
