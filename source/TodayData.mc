@@ -81,7 +81,7 @@ module TodayData {
         var kind = Api.classify(code);
         if (kind == Api.OK) {
             if (data instanceof Dictionary) {
-                var value as Double or Number or Null = null;
+                var value = null;
                 var key = "r";
                 if (step == STEP_REVENUE) {
                     value = revenue(data);

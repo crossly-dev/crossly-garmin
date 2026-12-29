@@ -8,7 +8,7 @@ module Json {
     //! A JSON number, or a numeric string, as a Double.
     function num(dict as Dictionary, key as String) as Double or Null {
         var value = dict.get(key);
-        var result as Double or Null = null;
+        var result = null;
         if (value instanceof Double) {
             result = value;
         } else if (value instanceof Float) {
