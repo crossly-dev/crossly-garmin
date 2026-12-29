@@ -48,7 +48,7 @@ class CrosslyApp extends Application.AppBase {
     (:typecheck([disableBackgroundCheck, disableGlanceCheck]))
     function onBackgroundData(data as Application.PersistableType) as Void {
         if (data instanceof Dictionary) {
-            Cache.persist(data);
+            Cache.persist(data as Dictionary);
         }
         var model = _model;
         if (model != null && model.todayState != State.LOADING) {

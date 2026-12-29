@@ -19,7 +19,7 @@ module Cache {
         }
     }
 
-    function write(key as String, value as Application.PropertyValueType) as Void {
+    function write(key as String, value as Application.Storage.ValueType) as Void {
         try {
             Application.Storage.setValue(key, value);
         } catch (e) {
@@ -78,7 +78,7 @@ module Cache {
         if (unread instanceof Number) {
             record.put("u", unread);
         }
-        write(KEY_TODAY, record as Application.PropertyValueType);
+        write(KEY_TODAY, record as Application.Storage.ValueType);
     }
 
     //! Stores the outcome of a Today load (see TodayData.apply for the result's keys).
