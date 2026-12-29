@@ -12,6 +12,13 @@ class TodayGlanceView extends WatchUi.GlanceView {
     }
 
     function onUpdate(dc as Dc) as Void {
+        var width = dc.getWidth();
+        var height = dc.getHeight();
+        var font = Graphics.FONT_TINY;
+        if (dc.getFontHeight(font) * 2 > height) {
+            font = Graphics.FONT_XTINY;
+        }
+
         var title = WatchUi.loadResource(Rez.Strings.GlanceTitle) as String;
         var line = WatchUi.loadResource(Rez.Strings.GlanceOpen) as String;
         var token = Prefs.token();
@@ -24,21 +31,22 @@ class TodayGlanceView extends WatchUi.GlanceView {
                 var revenue = today.get("r");
                 var toShip = today.get("s");
                 var unread = today.get("u");
+                var toShipText = Fmt.count(toShip instanceof Number ? toShip : null, unknown);
                 if (revenue instanceof Double) {
-                    title = title + "  " + Fmt.revenue(revenue, Prefs.currencySymbol());
+                    // A glance is narrow: whole units, and the name gives way to the number when both do not fit.
+                    var money = Fmt.money(revenue, Prefs.currencySymbol(), false);
+                    title = dc.getTextWidthInPixels(title + "  " + money, font) <= width ? title + "  " + money : money;
                 }
                 line = Lang.format(WatchUi.loadResource(Rez.Strings.GlanceCounts) as String, [
-                    Fmt.count(toShip instanceof Number ? toShip : null, unknown),
+                    toShipText,
                     Fmt.count(unread instanceof Number ? unread : null, unknown)
                 ]);
+                if (dc.getTextWidthInPixels(line, font) > width) {
+                    line = Lang.format(WatchUi.loadResource(Rez.Strings.GlanceToShip) as String, [toShipText]);
+                }
             }
         }
 
-        var height = dc.getHeight();
-        var font = Graphics.FONT_TINY;
-        if (dc.getFontHeight(font) * 2 > height) {
-            font = Graphics.FONT_XTINY;
-        }
         var lineHeight = dc.getFontHeight(font);
         var top = (height - 2 * lineHeight) / 2;
         dc.setColor(0x01BC89, Graphics.COLOR_TRANSPARENT);

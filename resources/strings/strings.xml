@@ -4,8 +4,9 @@
     <!-- Glance (loaded in the small glance process, so these carry the glance scope) -->
     <string id="GlanceTitle" scope="glance">Crossly</string>
     <string id="GlanceNotConnected" scope="glance">Not connected</string>
-    <string id="GlanceOpen" scope="glance">Open the app to load</string>
+    <string id="GlanceOpen" scope="glance">Open to load</string>
     <string id="GlanceCounts" scope="glance">$1$ to ship, $2$ unread</string>
+    <string id="GlanceToShip" scope="glance">$1$ to ship</string>
     <string id="GlanceUnknown" scope="glance">--</string>
 
     <!-- Not connected -->

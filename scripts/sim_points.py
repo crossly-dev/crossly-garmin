@@ -21,6 +21,9 @@ def centre(location):
 display = info.get("display", {})
 if "location" in display:
     print("screen %d %d" % centre(display["location"]))
+    # Where the app's glance sits when the simulator starts: the upper third of the display.
+    location = display["location"]
+    print("glance %d %d" % (int(location["x"] + location["width"] / 2), int(location["y"] + location["height"] * 0.3)))
 for key in info.get("keys", []):
     if "location" not in key:
         continue

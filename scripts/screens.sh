@@ -42,29 +42,22 @@ shot() {
 # The simulator draws the device image, unscaled, under a menu bar of this height.
 MENU_BAR=${MENU_BAR:-26}
 
-# press <device> <name>...: clicks the first of the named points the device has (a hardware button by its
-# behavior or id, or "screen" for a tap in the middle of the display). See scripts/sim_points.py.
-press() {
-  local device=$1
-  shift
-  local window point x y
+# click <device> <name>: clicks the named point of the device (a hardware button by its behavior or id, "screen"
+# for a tap in the middle of the display, "glance" for a tap on the glance). Returns 1 when the device has no
+# such point. See scripts/sim_points.py.
+click() {
+  local device=$1 name=$2 window point x y
   window=$(xdotool search --name "CIQ Simulator" 2>/dev/null | head -1)
-  for name in "$@"; do
-    point=$(python3 scripts/sim_points.py "$device" | awk -v n="$name" '$1 == n { print $2, $3; exit }')
-    if [[ -n "$point" ]]; then
-      read -r x y <<< "$point"
-      xdotool mousemove --window "$window" "$x" "$((y + MENU_BAR))" click 1
-      sleep 3
-      return 0
-    fi
-  done
-  echo "no point named $* on $device"
-  return 1
+  point=$(python3 scripts/sim_points.py "$device" | awk -v n="$name" '$1 == n { print $2, $3; exit }')
+  [[ -n "$point" ]] || return 1
+  read -r x y <<< "$point"
+  xdotool mousemove --window "$window" "$x" "$((y + MENU_BAR))" click 1
+  sleep 3
 }
 
 # run <device> <variant> <jungle> <steps...>: starts the simulator with that build, takes a screenshot at the start
-# (the glance) and one after each step. A step is a list of point names separated by commas: the first the device
-# has is clicked.
+# (the glance) and one after each step. A step is a list of point names separated by commas: they are tried in
+# order until the picture changes, so one script drives button watches and touch watches.
 run() {
   local device=$1 variant=$2 jungle=$3
   shift 3
@@ -74,16 +67,23 @@ run() {
   simulator > /dev/null 2>&1 &
   local simulator_pid=$!
   sleep 8
-  timeout 120 monkeydo "$prg" "$device" > "$log" 2>&1 &
+  timeout 240 monkeydo "$prg" "$device" > "$log" 2>&1 &
   local run_pid=$!
   sleep 12
-  local step=1
-  shot "$OUT/$device-$variant-$step.png"
+  local step=1 previous="$OUT/$device-$variant-1.png" current used
+  shot "$previous"
   for names in "$@"; do
-    # shellcheck disable=SC2086
-    press "$device" ${names//,/ }
     step=$((step + 1))
-    shot "$OUT/$device-$variant-$step.png"
+    current="$OUT/$device-$variant-$step.png"
+    used=none
+    for name in ${names//,/ }; do
+      click "$device" "$name" || continue
+      shot "$current"
+      used=$name
+      cmp -s "$previous" "$current" || break
+    done
+    echo "$device $variant step $step: $names -> $used$(cmp -s "$previous" "$current" && echo ' (picture unchanged)')"
+    [[ -f "$current" ]] && previous=$current
   done
   kill "$run_pid" "$simulator_pid" 2>/dev/null
   wait "$run_pid" "$simulator_pid" 2>/dev/null
@@ -98,16 +98,20 @@ run() {
   rm -f "$prg" "$prg.debug.xml"
 }
 
+# The simulator starts an app with a glance in the glance list. Down gives the glance the focus on a button watch,
+# then Select (or a tap on the glance) opens the app.
+FOCUS=nextPage,down
+OPEN=onSelect,enter,glance,screen
 SELECT=onSelect,enter,screen
 BACK=onBack,esc,back
 DOWN=onNextPage,nextPage,down
 
 for device in $DEVICES; do
   echo "::group::Click points on $device"; python3 scripts/sim_points.py "$device"; echo "::endgroup::"
-  # The glance, then Select (Today), Select (Orders), Select (Order detail), Down, Back, Back.
-  run "$device" demo monkey.demo.jungle "$SELECT" "$SELECT" "$SELECT" "$DOWN" "$BACK" "$BACK"
-  # No token: the glance, then Select (Not connected).
-  run "$device" live monkey.jungle "$SELECT"
+  # The glance, focus, open (Today), Select (Orders), Select (Order detail), Down, Back, Back.
+  run "$device" demo monkey.demo.jungle "$FOCUS" "$OPEN" "$SELECT" "$SELECT" "$DOWN" "$BACK" "$BACK"
+  # No token: the glance, focus, open (Not connected).
+  run "$device" live monkey.jungle "$FOCUS" "$OPEN"
 done
 
 chmod -R a+rwX bin
