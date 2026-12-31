@@ -120,7 +120,7 @@ done
 STATUS_BAR=${STATUS_BAR:-23}
 mkdir -p "$OUT/store"
 for file in "$OUT"/*-demo-*.png; do
-  convert "$file" -shave 1x0 -gravity North -chop "0x$MENU_BAR" -gravity South -chop "0x$STATUS_BAR" +repage     -colors 256 "PNG8:$OUT/store/$(basename "$file")" || echo "::warning::could not cut the store picture out of $file"
+  convert "$file" -shave 1x0 -gravity North -chop "0x$MENU_BAR" -gravity South -chop "0x$STATUS_BAR" +repage \n    -bordercolor black -border 1 -trim +repage -colors 256 "PNG8:$OUT/store/$(basename "$file")" || echo "::warning::could not cut the store picture out of $file"
 done
 
 chmod -R a+rwX bin
