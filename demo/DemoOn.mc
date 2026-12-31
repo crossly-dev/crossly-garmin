@@ -38,10 +38,10 @@ module DemoOrders {
 
     function all() as Array<Order> {
         return [
-            order("5021", "Vintage Levi's 501 jeans, 32x30", "LV-501-3230", "ebay", 64.0d, "Maya Torres", "Austin, TX", "needs_fulfillment", 42),
-            order("5020", "Nike Air Max 90, size 10", "NK-AM90-10", "poshmark", 118.5d, "jordan_k", "Denver, CO", "label_purchased", 190),
-            order("5019", "Pyrex mixing bowl set", "PX-BOWL-4", "etsy", 39.99d, "Sam Lee", "Portland, OR", "needs_fulfillment", 600),
-            order("5018", null, "CD-1994-OASIS", "discogs", null, "vinylhead", "Chicago, IL", "late_shipment", 4400)
+            order("5021", "Vintage jeans, 32x30", "JN-VTG-3230", "ebay", 64.0d, "Maya Torres", "Austin, TX", "needs_fulfillment", 42),
+            order("5020", "Running shoes, size 10", "SH-RUN-10", "poshmark", 118.5d, "jordan_k", "Denver, CO", "label_purchased", 190),
+            order("5019", "Glass mixing bowl set", "GL-BOWL-4", "etsy", 39.99d, "Sam Lee", "Portland, OR", "needs_fulfillment", 600),
+            order("5018", null, "CD-1994-0412", "discogs", null, "vinylhead", "Chicago, IL", "late_shipment", 4400)
         ] as Array<Order>;
     }
 }
